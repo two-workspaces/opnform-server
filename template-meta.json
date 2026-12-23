@@ -3,5 +3,6 @@
   "short_name": "OpnForm Server",
   "description": "Form builder: surveys, file uploads, logic, webhooks, no response limits",
   "category": "Other",
-  "image": "https://raw.githubusercontent.com/two-workspaces/opnform-server/main/icon.svg"
+  "image": "https://raw.githubusercontent.com/two-workspaces/opnform-server/main/icon.svg",
+  "id": "65cd7142-b304-450f-aebf-ab2875505d16"
 }
