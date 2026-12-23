@@ -6,5 +6,12 @@ cd /usr/share/nginx/html || exit 1
 while true; do
 	sleep $((60 - 10#$(date +%S)))
 	s6-setuidgid www-data php artisan schedule:run \
-		| grep -v -e 'No scheduled commands' -e 'scheduler-status.* DONE' -e '^[[:space:]]*$'
+		| grep -v -e 'No scheduled commands' -e 'scheduler-status --mode=record' -e 'scheduler-status.* DONE' -e '^[[:space:]]*$'
+	# Uploads that were never submitted and old CSV exports: on S3 a lifecycle rule would
+	# remove them, on a volume nothing does. Once an hour: uploads after two days, exports
+	# after 31, because their links can be set to last 30.
+	if [ "$(date +%M)" = 30 ]; then
+		s6-setuidgid www-data find storage/app/tmp -type f -mmin +2880 -delete 2>/dev/null
+		s6-setuidgid www-data find storage/app/exports -type f -mmin +44640 -delete 2>/dev/null
+	fi
 done
