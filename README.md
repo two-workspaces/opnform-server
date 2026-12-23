@@ -35,7 +35,7 @@
 
 **Sign in.** Set `ADMIN_EMAIL` to your own address when you deploy. Once the deploy has finished, open the OpnForm service's domain and sign in with that address and `ADMIN_PASSWORD` from the service's **Variables** tab. If you ever lose the password, set a new `ADMIN_PASSWORD` and redeploy: it becomes the password of the first account and signs it out everywhere.
 
-**Two users are free.** OpnForm's self-hosted edition includes two users. More users, white-label branding, audit logs and some workspace settings need a licence from OpnForm, entered in the app. This template changes nothing about that.
+**Two users are free.** OpnForm's free self-hosted edition is limited to two users. A third user, more than one workspace, white-label branding, custom code, audit logs and SAML need an Enterprise licence from OpnForm, entered in the app. This template changes nothing about that.
 
 **Keep a copy of `APP_KEY`.** OpnForm encrypts the credentials of your integrations and two-factor secrets with it, and signs file links. The service refuses to start with a different key than the one it was installed with.
 
