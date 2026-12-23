@@ -53,7 +53,7 @@
 
 **Upgrades.** Both images move together in the template's repository, and the database migrates itself at the next start. Make a backup first.
 
-**Memory and cost.** Every service runs within the Free plan's 0.5 GB. In a test at 0.5 GB with 16 people opening a form at once, a 20,000-response export and three 45 MB uploads at a time, OpnForm used about 75 MB of its own memory, Client 60 MB, Postgres and Redis under 20 MB each, and pages took about a second. File cache comes on top. Railway bills for the whole, 300 to 550 MB, so allow about $3 to $6 a month for memory, plus CPU, volume storage and traffic.
+**Memory and cost.** Every service runs within the Free plan's 0.5 GB. In a test at 0.5 GB with 16 people opening a form at once, a 20,000-response export and three 45 MB uploads at a time, OpnForm used about 75 MB of its own memory, Client 60 MB, Postgres and Redis under 20 MB each, and pages took about a second. File cache comes on top. Railway bills for the whole, about 340 MB when idle and up to 650 MB in that test, so allow about $3.50 to $6.50 a month for memory, plus CPU, volume storage and traffic.
 
 Notes and limits:
 
