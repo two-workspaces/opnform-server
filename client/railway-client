@@ -1,0 +1,16 @@
+#!/bin/sh
+# Starts OpnForm's page server with its addresses taken from the OpnForm service, so the
+# public address is set in one place (APP_URL there).
+url=${APP_URL%/}
+export NODE_ENV=production PORT="${PORT:-3000}"
+export NUXT_PUBLIC_APP_URL="${NUXT_PUBLIC_APP_URL:-$url}"
+export NUXT_PUBLIC_API_BASE="${NUXT_PUBLIC_API_BASE:-$url/api}"
+export NUXT_PUBLIC_ENV="${NUXT_PUBLIC_ENV:-dev}"
+
+# Node sizes its heap for the host unless told otherwise: keep it inside the plan's limit.
+mem=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max)
+case "$mem" in max | '') mem=8000000000 ;; esac
+heap=$((mem / 1048576 / 2))
+[ "$heap" -gt 1024 ] && heap=1024
+echo "railway: OpnForm client for $url, heap up to $heap MB"
+exec node --max-old-space-size="$heap" ./server/index.mjs

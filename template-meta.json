@@ -1,0 +1,7 @@
+{
+  "name": "OpnForm",
+  "short_name": "OpnForm Server",
+  "description": "Form builder: surveys, file uploads, logic, webhooks, no response limits",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/opnform-server/main/icon.svg"
+}

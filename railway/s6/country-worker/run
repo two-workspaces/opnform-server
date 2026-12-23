@@ -1,0 +1,6 @@
+#!/bin/sh
+# Upstream's second worker: looks up the country of a form's visitors. Only started when
+# IP_LOCATION_PROVIDER names a provider.
+exec 2>&1
+cd /usr/share/nginx/html || exit 1
+exec s6-setuidgid www-data php artisan queue:work --queue=form-view-country --timeout=30 --max-time=3600

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Laravel's scheduler at the start of every minute, as upstream's scheduler container does,
+# without keeping a PHP process in memory in between.
+exec 2>&1
+cd /usr/share/nginx/html || exit 1
+while true; do
+	sleep $((60 - 10#$(date +%S)))
+	s6-setuidgid www-data php artisan schedule:run \
+		| grep --line-buffered -v -e 'No scheduled commands' -e 'scheduler-status.* DONE' -e '^[[:space:]]*$'
+done

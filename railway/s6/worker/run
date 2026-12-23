@@ -1,0 +1,6 @@
+#!/bin/sh
+# Upstream's queue worker: emails, webhooks, integrations and exports. It ends itself after
+# an hour, to hand its memory back, and starts again a second later.
+exec 2>&1
+cd /usr/share/nginx/html || exit 1
+exec s6-setuidgid www-data php artisan queue:work --max-time=3600
